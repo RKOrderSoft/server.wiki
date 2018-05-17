@@ -27,3 +27,5 @@ Before using any authenticated API functions, you should POST `/api/login` with 
 
 Now, any authenticated API functions can be accessed by sending your session ID in the request body.
 If the server returns:
+* `"status": "SESSION_EXPIRED"` - the session ID is expired - reauthenticate through `/api/login`
+* `"status": "UNAUTHORISED"` - the logged in user does not have an appropriate accessLevel to perform the requested action
