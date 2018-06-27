@@ -1,15 +1,7 @@
 ## Intro
 The API endpoint for OrderSoft is `${server ip}/api`. Each request should contain a client identification string (i.e. `'dotnet'`, `'js'`), and each authenticated request should contain a valid session ID.
 
-The body of requests sent to the server should take the form:
-```json
-{
-  "client": "${client name}",
-  "sessionId": "${session id}",
-  (any additional data)
-}
-```
-(no session ID is required for requests to /api/test and /api/login)
+Each request should contain a `client` and `sessionId` header (for authenticated endpoints)
 
 All responses from the server will contain the following:
 ```json
