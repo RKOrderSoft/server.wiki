@@ -4,6 +4,7 @@ All responses contain:
 ### `test`
 #### POST
 * Params
+  * `test`: true
 * Response codes & params:
   * 200: accepted client
   * 400: not an accepted client, or malformed request
