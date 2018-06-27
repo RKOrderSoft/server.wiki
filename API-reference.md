@@ -18,6 +18,7 @@ All responses contain:
 * Response codes & params:
   * 200: login success
     * `sessionId`: new session ID to be sent back with each authenticated request (expires after 24 hours by default)
+    * `accessLevel`: the access level of the user authenticated
   * 401: login failure (unauthenticated)
     * `reason`: reason for login failure (incorrect, etc.)
   * 400: malformed request or unaccepted client
