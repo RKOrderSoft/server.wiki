@@ -41,6 +41,7 @@ All responses are of type `application/json` and contain:
 #### POST
 * Body params
   * `order`: order object with changes (see data dictionary) (only changed fields are required; others need not be re-sent)
+    * if an orderId is present, the record will be updated; otherwise a new record will be created
 * Response codes and params:
   * 200: OK
   * 401: no sessionId sent
