@@ -1,9 +1,9 @@
 API endpoint is `${server ip}/api/`
-All responses contain:
+All responses are of type `application/json` and contain:
 * `ordersoft_version`: ordersoft server version
 ### `test`
 #### POST
-* Params
+* Body params
   * `test`: true
 * Response codes & params:
   * 200: accepted client
@@ -12,7 +12,7 @@ All responses contain:
 
 ### `login`
 #### POST
-* Params
+* Body params
   * `username`: username to log in with
   * `password`: password to log in with
 * Response codes & params:
@@ -26,3 +26,13 @@ All responses contain:
 
 ### `order`
 #### GET
+* Body params
+  * `orderId`: order ID
+* Response codes and params:
+  * 401: unauthenticated - no sessionId sent
+  * 403: unauthorized - accessLevel too low
+    * `reason`: current user's access level and required access level
+  * 404: not found - order ID likely does not exist
+    * `reason`: reason for not found
+  * 200: OK
+    * `order`: order object (see data dictionary)
