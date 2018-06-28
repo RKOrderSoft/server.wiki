@@ -34,5 +34,19 @@ All responses are of type `application/json` and contain:
     * `reason`: current user's access level and required access level
   * 404: not found - order ID likely does not exist
     * `reason`: reason for not found
+  * 400: malformed request
+    * `reason`: missing fields, reason
   * 200: OK
     * `order`: order object (see data dictionary)
+#### POST
+* Body params
+  * `order`: order object with changes (see data dictionary) (only changed fields are required; others need not be re-sent)
+* Response codes and params:
+  * 200: OK
+  * 401: no sessionId sent
+  * 403: unauthorized - accessLevel too low
+    * `reason`: current user's access level and required access level
+  * 404: not found - order ID likely does not exist
+    * `reason`: reason for not found
+  * 400: malformed request
+    * `reason`: missing fields, additional fields, reason
