@@ -44,6 +44,7 @@ All responses are of type `application/json` and contain:
     * if an orderId is present, the record will be updated; otherwise a new record will be created
 * Response codes and params:
   * 200: OK
+    * `orderId`: order ID of changed or new order
   * 401: no sessionId sent
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
