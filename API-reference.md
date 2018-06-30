@@ -30,7 +30,7 @@ All responses are of type `application/json` and contain:
   * `orderId`: order ID (optional)
   * `tableNumber`: table number of order (optional (either this or orderId must be provided))
 * Response codes and params:
-  * 401: unauthenticated - no sessionId sent
+  * 401: unauthenticated - no sessionId sent, session expired or invalid
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
   * 404: not found - order ID likely does not exist
@@ -46,7 +46,7 @@ All responses are of type `application/json` and contain:
 * Response codes and params:
   * 200: OK
     * `orderId`: order ID of changed or new order
-  * 401: no sessionId sent
+  * 401: no sessionId sent, session expired or invalid
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
   * 404: not found - order ID likely does not exist
