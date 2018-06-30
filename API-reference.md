@@ -27,7 +27,8 @@ All responses are of type `application/json` and contain:
 ### `order`
 #### GET
 * Body params
-  * `orderId`: order ID
+  * `orderId`: order ID (optional)
+  * `tableNumber`: table number of order (optional (either this or orderId must be provided))
 * Response codes and params:
   * 401: unauthenticated - no sessionId sent
   * 403: unauthorized - accessLevel too low
