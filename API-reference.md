@@ -53,3 +53,17 @@ All responses are of type `application/json` and contain:
     * `reason`: reason for not found
   * 400: malformed request
     * `reason`: missing fields, additional fields, reason
+
+### `openOrders`
+#### GET
+Returns a list of orderIds whose orders are not complete
+* Response codes and params:
+  * 200: OK
+    * `openOrders`: array of orderId (int) where orders are not yet complete
+  * 401: no sessionId sent, session expired or invalid
+  * 403: unauthorized - accessLevel too low
+    * `reason`: current user's access level and required access level
+  * 404: not found - order ID likely does not exist
+    * `reason`: reason for not found
+  * 400: malformed request
+    * `reason`: missing fields, additional fields, reason
