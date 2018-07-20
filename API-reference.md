@@ -24,8 +24,8 @@ All responses are of type `application/json` and contain:
   * 400: malformed request or unaccepted client
     * `reason`: missing field or client error
 
-### `order`
-#### GET
+### `getorder`
+#### POST
 * Body params
   * `orderId`: order ID (optional)
   * `tableNumber`: table number of order (optional (either this or orderId must be provided))
@@ -39,6 +39,8 @@ All responses are of type `application/json` and contain:
     * `reason`: missing fields, reason
   * 200: OK
     * `order`: order object (see data dictionary)
+
+### `setorder`
 #### POST
 * Body params
   * `order`: order object with changes (see data dictionary) (only changed fields are required; others need not be re-sent)
