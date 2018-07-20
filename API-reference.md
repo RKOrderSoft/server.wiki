@@ -57,7 +57,7 @@ All responses are of type `application/json` and contain:
     * `reason`: missing fields, additional fields, reason
 
 ### `openOrders`
-#### GET
+#### POST
 Returns a list of orderIds whose orders are not complete
 * Response codes and params:
   * 200: OK
@@ -67,5 +67,24 @@ Returns a list of orderIds whose orders are not complete
     * `reason`: current user's access level and required access level
   * 404: not found - order ID likely does not exist
     * `reason`: reason for not found
+  * 400: malformed request
+    * `reason`: missing fields, additional fields, reason
+
+### `getdishes`
+#### POST
+Returns a list of dishes, with optional filter criteria
+May be slow if used with little criteria and a large database
+* Request params
+  * `dishId` (optional): ID of dish to retrieve
+  * `category` (optional): category of dishes to retrieve
+  * `name` (optional): name search for dish
+  * `minPrice` (optional): minimum price (float)
+  * `maxPrice` (optional): maximum price (float)
+* Response codes and params
+  * 200: OK
+    * `results`: array of dish objects matching criteria (see data dictionary)
+  * 401: no sessionId sent, session expired or invalid
+  * 403: unauthorized - accessLevel too low
+    * `reason`: current user's access level and required access level
   * 400: malformed request
     * `reason`: missing fields, additional fields, reason
