@@ -94,3 +94,7 @@ May be slow if used with little criteria and a large database
     * `reason`: current user's access level and required access level
   * 400: malformed request
     * `reason`: missing fields, additional fields, reason
+
+### `setdish`
+#### POST
+Add or update information for a specific dish. Similar to `setorder` - only changed fields need to be sent, and a new order will be created if there is no orderId sent.
