@@ -44,12 +44,12 @@ All responses are of type `application/json` and contain:
   * 400: malformed request
     * `reason`: missing fields, reason
   * 200: OK
-    * `order`: order object (see data dictionary)
+    * `order`: order object (see `data/initDb.sql`)
 
 ### `setorder`
 #### POST
 * Body params
-  * `order`: order object with changes (see data dictionary) (only changed fields are required; others need not be re-sent)
+  * `order`: order object with changes (see `data/initDb.sql`) (only changed fields are required; others need not be re-sent)
     * if an orderId is present, the record will be updated; otherwise a new record will be created
 * Response codes and params:
   * 200: OK
@@ -97,4 +97,16 @@ May be slow if used with little criteria and a large database
 
 ### `setdish`
 #### POST
-Add or update information for a specific dish. Similar to `setorder` - only changed fields need to be sent, and a new order will be created if there is no orderId sent.
+Add or update information for a specific dish. Similar to `setorder` - only changed fields need to be sent, and a new order will be created if there is no dishId sent.
+* Request params
+  * `dish` - dish object (see `data/initDb.sql`)
+* Response codes and params
+  * 200: OK
+    * `dishId`: dish ID of changed or new order
+  * 401: no sessionId sent, session expired or invalid
+  * 403: unauthorized - accessLevel too low
+    * `reason`: current user's access level and required access level
+  * 404: not found - usually dishId not found
+    * `reason`: reason for not found
+  * 400: malformed request
+    * `reason`: missing fields, additional fields, reason
