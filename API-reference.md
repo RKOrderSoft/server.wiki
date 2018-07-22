@@ -24,6 +24,12 @@ All responses are of type `application/json` and contain:
   * 400: malformed request or unaccepted client
     * `reason`: missing field or client error
 
+### `logout`
+#### POST
+* Response codes & params:
+  * 200: logout success
+  * 401: unauthenticated - session not sent, non-existant or invalid 
+
 ### `getorder`
 #### POST
 * Body params
