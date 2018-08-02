@@ -71,8 +71,6 @@ Returns a list of orderIds whose orders are not complete
   * 401: no sessionId sent, session expired or invalid
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
-  * 400: malformed request
-    * `reason`: missing fields, additional fields, reason
 
 ### `getdishes`
 #### POST
