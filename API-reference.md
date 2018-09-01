@@ -24,7 +24,7 @@ All responses are of type `application/json` and contain:
   * 400: malformed request or unaccepted client
     * `reason`: missing field or client error
 
-### `logout`
+### `logout` **not yet implemented**
 #### POST
 * Response codes & params:
   * 200: logout success
@@ -72,7 +72,17 @@ Returns a list of orderIds whose orders are not complete
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
 
-### `getdishes`
+### `unpaidOrders` **not yet implemented**
+#### POST
+Returns a list of orderIds where orders are complete, but not paid
+* Response codes and params:
+  * 200: OK
+    * `unpaidOrders`: array of orderId (int) where orders are not yet paid
+  * 401: no sessionId sent, session expired or invalid
+  * 403: unauthorized - accessLevel too low
+    * `reason`: current user's access level and required access level
+
+### `getdishes` **not yet implemented**
 #### POST
 Returns a list of dishes, with optional filter criteria
 May be slow if used with little criteria and a large database
@@ -91,7 +101,7 @@ May be slow if used with little criteria and a large database
   * 400: malformed request
     * `reason`: missing fields, additional fields, reason
 
-### `setdish`
+### `setdish` **not yet implemented**
 #### POST
 Add or update information for a specific dish. Similar to `setorder` - only changed fields need to be sent, and a new order will be created if there is no dishId sent.
 * Request params
