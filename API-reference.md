@@ -82,14 +82,14 @@ Returns a list of orderIds where orders are complete, but not paid
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
 
-### `getdishes` **not yet implemented**
+### `getdishes`
 #### POST
 Returns a list of dishes, with optional filter criteria
 May be slow if used with little criteria and a large database
 * Request params
   * `dishId` (optional): ID of dish to retrieve
   * `category` (optional): category of dishes to retrieve
-  * `name` (optional): name search for dish
+  * `name` (optional): name search for dish **not yet implemented**
   * `minPrice` (optional): minimum price (float)
   * `maxPrice` (optional): maximum price (float)
 * Response codes and params
