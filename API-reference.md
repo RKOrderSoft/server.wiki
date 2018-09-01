@@ -67,7 +67,7 @@ All responses are of type `application/json` and contain:
 Returns a list of orderIds whose orders are not complete
 * Response codes and params:
   * 200: OK
-    * `openOrders`: array of orderId (int) where orders are not yet complete
+    * `openOrders`: array of orderId (string) where orders are not yet complete
   * 401: no sessionId sent, session expired or invalid
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
@@ -77,7 +77,7 @@ Returns a list of orderIds whose orders are not complete
 Returns a list of orderIds where orders are complete, but not paid
 * Response codes and params:
   * 200: OK
-    * `unpaidOrders`: array of orderId (int) where orders are not yet paid
+    * `unpaidOrders`: array of orderId (string) where orders are not yet paid
   * 401: no sessionId sent, session expired or invalid
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
