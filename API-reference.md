@@ -30,7 +30,7 @@ All responses are of type `application/json` and contain:
   * 200: logout success
   * 401: unauthenticated - session not sent, non-existant or invalid 
 
-### `getorder`
+### `getOrder`
 #### POST
 * Body params
   * `orderId`: order ID (optional)
@@ -46,7 +46,7 @@ All responses are of type `application/json` and contain:
   * 200: OK
     * `order`: order object (see `data/initDb.sql`)
 
-### `setorder`
+### `setOrder`
 #### POST
 * Body params
   * `order`: order object with changes (see `data/initDb.sql`) (only changed fields are required; others need not be re-sent)
@@ -72,7 +72,7 @@ Returns a list of orderIds whose orders are not complete
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
 
-### `unpaidOrders` **not yet implemented**
+### `unpaidOrders`
 #### POST
 Returns a list of orderIds where orders are complete, but not paid
 * Response codes and params:
