@@ -34,7 +34,7 @@ All responses are of type `application/json` and contain:
 #### POST
 * Body params
   * `orderId`: order ID (optional)
-  * `tableNumber`: table number of order (optional (either this or orderId must be provided))
+  * `tableNumber`: table number of order (optional (either this or orderId must be provided)) (will return the *incomplete* order with corresponding tableNumber)
 * Response codes and params:
   * 401: unauthenticated - no sessionId sent, session expired or invalid
   * 403: unauthorized - accessLevel too low
