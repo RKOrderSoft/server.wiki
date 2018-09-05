@@ -46,6 +46,23 @@ All responses are of type `application/json` and contain:
   * 200: OK
     * `order`: order object (see `data/initDb.sql`)
 
+### `getOrderIds`
+#### POST
+Retrieve all orders matching set criteria
+* Body params
+  * `isComplete`: boolean indicating whether to find complete orders or not
+  * `isPaid`: boolean indicating whether or not to find paid orders (if this is `true`, isComplete is disregarded)
+  * `paidAfter`: date (see data dict, modified ISO8601) the order was paid after - only checked if `isPaid` is `true`
+  * `paidBefore`: date (as above) the order was paid before - `isPaid` must be true
+* Response codes and params:
+  * 200: OK
+    * `results`: array of orderIds matching criteria
+  * 401: no sessionId sent, session expired or invalid
+  * 403: unauthorized - accessLevel too low
+    * `reason`: current user's access level and required access level
+  * 400: malformed request
+    * `reason`: missing fields, additional fields, reason
+
 ### `setOrder`
 #### POST
 * Body params
