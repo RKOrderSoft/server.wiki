@@ -51,7 +51,7 @@ All responses are of type `application/json` and contain:
 Retrieve all orders matching set criteria
 * Body params
   * `isComplete`: boolean indicating whether to find complete orders or not
-  * `isPaid`: boolean indicating whether or not to find paid orders (if this is `true`, isComplete is disregarded)
+  * `isPaid`: boolean indicating whether or not to find paid orders (if this is `true`, isComplete must be true)
   * `paidAfter`: date (see data dict, modified ISO8601) the order was paid after - only checked if `isPaid` is `true`
   * `paidBefore`: date (as above) the order was paid before - `isPaid` must be true
 * Response codes and params:
