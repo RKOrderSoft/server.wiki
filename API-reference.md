@@ -37,6 +37,10 @@ Get details of a user (ID, name, access level, etc)
   * 400: malformed request
     * `reason`: reason for rejection
 
+### `allUsers`
+#### POST
+nut
+
 ### `getOrder`
 #### POST
 * Body params
