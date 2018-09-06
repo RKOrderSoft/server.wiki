@@ -24,11 +24,18 @@ All responses are of type `application/json` and contain:
   * 400: malformed request or unaccepted client
     * `reason`: missing field or client error
 
-### `logout` **not yet implemented**
+### `userDetails`
 #### POST
-* Response codes & params:
-  * 200: logout success
-  * 401: unauthenticated - session not sent, non-existant or invalid 
+Get details of a user (ID, name, access level, etc)
+* Body params
+  * `userId`: id of user to find
+* Reponse codes / params:
+  * 200: OK
+    * `user`: contains user info (see data dict) without password
+  * 401: unauthenticated
+  * 403: unauthorized - accessLevel too low
+  * 400: malformed request
+    * `reason`: reason for rejection
 
 ### `getOrder`
 #### POST
