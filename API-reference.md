@@ -39,7 +39,12 @@ Get details of a user (ID, name, access level, etc)
 
 ### `allUsers`
 #### POST
-nut
+Gets a list of all users from database. Required accessLevel 20 (head chef or higher)
+* Response codes and params
+  * 200: OK
+    * `allUsers`: array containing all user objects (excl. passwords)
+  * 401: unauthenticated
+  * 403: unauthorized - accessLevel too low
 
 ### `getOrder`
 #### POST
