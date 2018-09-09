@@ -46,7 +46,7 @@ Gets a list of all users from database. Required accessLevel 20 (head chef or hi
   * 401: unauthenticated
   * 403: unauthorized - accessLevel too low
 
-### `editUser`
+### `editUser` **not yet implemented**
 #### POST
 Edits the user. Request `user` is similar to a `user` object, but instead of `password`, `oldPassword` and `newPassword` should be used. accessLevel must be >= 20
 * Body params
@@ -148,7 +148,7 @@ May be slow if used with little criteria and a large database
 
 ### `setdish` **not yet implemented**
 #### POST
-Add or update information for a specific dish. Similar to `setorder` - only changed fields need to be sent, and a new order will be created if there is no dishId sent.
+Add or update information for a specific dish. Similar to `setorder` - only changed fields need to be sent, and a new order will be created if there is no dishId sent. required accesslevel 20
 * Request params
   * `dish` - dish object (see `data/initDb.sql`)
 * Response codes and params
@@ -161,3 +161,18 @@ Add or update information for a specific dish. Similar to `setorder` - only chan
     * `reason`: reason for not found
   * 400: malformed request
     * `reason`: missing fields, additional fields, reason
+
+### `removeDish` **not yet implemented**
+#### POST
+Removes a dish given dishId. required access level 20
+* Request params
+  * `dishId` - id to be removed
+* Response codes + params
+  * 200: OK, dish was removed
+  * 401: no sessionId sent, session expired or invalid
+  * 403: unauthorized - accessLevel too low
+    * `reason`: current user's access level and required access level
+  * 404: not found - usually dishId not found
+    * `reason`: reason for not found
+  * 400: malformed request
+    * `reason`: no dishId was sent
