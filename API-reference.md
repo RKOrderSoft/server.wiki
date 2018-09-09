@@ -1,6 +1,9 @@
 API endpoint is `${server ip}/api/`
 All responses are of type `application/json` and contain:
 * `ordersoft_version`: ordersoft server version
+
+## Authentication
+
 ### `test`
 #### POST
 * Body params
@@ -23,6 +26,8 @@ All responses are of type `application/json` and contain:
     * `reason`: reason for login failure (incorrect, etc.)
   * 400: malformed request or unaccepted client
     * `reason`: missing field or client error
+
+## Users
 
 ### `userDetails`
 #### POST
@@ -58,6 +63,8 @@ Edits the user. Request `user` is similar to a `user` object, but instead of `pa
     * `reason`: current user's access level and required access level
   * 404: not found - user ID likely does not exist
     * `reason`: reason for not found
+
+## Orders
 
 ### `getOrder`
 #### POST
@@ -127,6 +134,8 @@ Returns a list of orderIds where orders are complete, but not paid
   * 401: no sessionId sent, session expired or invalid
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
+
+## Dishes
 
 ### `getdishes`
 #### POST
