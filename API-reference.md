@@ -64,6 +64,19 @@ Edits the user. Request `user` is similar to a `user` object, but instead of `pa
   * 404: not found - user ID likely does not exist
     * `reason`: reason for not found
 
+### `removeUser` **not yet implemented**
+#### POST
+Removes user - requires access level 20
+* Body params
+  * `userId`: userId to be removed
+* Response codes and params
+  * 200: OK (changes were made)
+  * 401: unauthenticated - no sessionId sent, session expired or invalid
+  * 403: unauthorized - accessLevel too low
+    * `reason`: current user's access level and required access level
+  * 404: not found - user ID likely does not exist
+    * `reason`: reason for not found
+
 ## Orders
 
 ### `getOrder`
