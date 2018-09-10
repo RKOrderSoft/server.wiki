@@ -64,7 +64,7 @@ Edits the user. Request `user` is similar to a `user` object, but instead of `pa
   * 404: not found - user ID likely does not exist
     * `reason`: reason for not found
 
-### `removeUser` **not yet implemented**
+### `removeUser`
 #### POST
 Removes user - requires access level 20
 * Body params
