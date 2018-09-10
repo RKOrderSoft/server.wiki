@@ -198,3 +198,14 @@ Removes a dish given dishId. required access level 20
     * `reason`: reason for not found
   * 400: malformed request
     * `reason`: no dishId was sent
+
+### `getCategories` **not yet implemented**
+#### POST
+* Response codes + params
+  * 200: OK
+    * `categories`: array of category names (string)
+  * 401: no sessionId sent, session expired or invalid
+  * 403: unauthorized - accessLevel too low
+    * `reason`: current user's access level and required access level
+  * 400: malformed request
+    * `reason`: no dishId was sent
