@@ -51,7 +51,7 @@ Gets a list of all users from database. Required accessLevel 20 (head chef or hi
   * 401: unauthenticated
   * 403: unauthorized - accessLevel too low
 
-### `editUser` **not yet implemented**
+### `editUser`
 #### POST
 Edits the user. Request `user` is similar to a `user` object, but instead of `password`, `oldPassword` and `newPassword` should be used. accessLevel must be >= 20
 * Body params
