@@ -207,5 +207,3 @@ Removes a dish given dishId. required access level 20
   * 401: no sessionId sent, session expired or invalid
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
-  * 400: malformed request
-    * `reason`: no dishId was sent
