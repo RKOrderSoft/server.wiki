@@ -199,7 +199,7 @@ Removes a dish given dishId. required access level 20
   * 400: malformed request
     * `reason`: no dishId was sent
 
-### `getCategories` **not yet implemented**
+### `getCategories`
 #### POST
 * Response codes + params
   * 200: OK
