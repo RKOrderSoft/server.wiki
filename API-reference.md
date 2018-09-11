@@ -184,7 +184,7 @@ Add or update information for a specific dish. Similar to `setorder` - only chan
   * 400: malformed request
     * `reason`: missing fields, additional fields, reason
 
-### `removeDish` **not yet implemented**
+### `removeDish`
 #### POST
 Removes a dish given dishId. required access level 20
 * Request params
