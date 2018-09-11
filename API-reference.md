@@ -175,7 +175,6 @@ Add or update information for a specific dish. Similar to `setorder` - only chan
   * `dish` - dish object (see `data/initDb.sql`)
 * Response codes and params
   * 200: OK
-    * `dishId`: dish ID of changed or new order
   * 401: no sessionId sent, session expired or invalid
   * 403: unauthorized - accessLevel too low
     * `reason`: current user's access level and required access level
