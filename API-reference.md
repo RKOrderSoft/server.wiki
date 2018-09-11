@@ -168,7 +168,7 @@ May be slow if used with little criteria and a large database
   * 400: malformed request
     * `reason`: missing fields, additional fields, reason
 
-### `setdish` **not yet implemented**
+### `setdish`
 #### POST
 Add or update information for a specific dish. Similar to `setorder` - only changed fields need to be sent, and a new order will be created if there is no dishId sent. required accesslevel 20
 * Request params
