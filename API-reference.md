@@ -29,6 +29,18 @@ All responses are of type `application/json` and contain:
 
 ## Users
 
+### `registerUser`
+#### POST
+Register a new user given details - requires acclvl 20
+* Body params
+  * `user`: user obj containing required fields (see data dictionary)
+* Response codes / params
+  * 200: OK
+  * 401: unauthenticated
+  * 403: unauthorized - accessLevel too low
+  * 400: malformed request
+    * `reason`: reason for rejection
+
 ### `userDetails`
 #### POST
 Get details of a user (ID, name, access level, etc)
