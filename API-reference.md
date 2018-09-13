@@ -29,6 +29,14 @@ All responses are of type `application/json` and contain:
 
 ## Users
 
+### `getCurrentUser`
+#### POST
+Get the current user's user ID from session ID.
+* Response codes / params
+  * 200
+    * `userId`: current user's userId
+  * 401: unauthenticated
+
 ### `registerUser`
 #### POST
 Register a new user given details - requires acclvl 20
